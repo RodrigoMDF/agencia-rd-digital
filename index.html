@@ -17,6 +17,7 @@
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']}}}}</script>
 <style>
+html{scroll-padding-top:76px}
 body{background:#060B19;color:#F8FAFC;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(min-width:768px){body{padding-bottom:0}}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(148,163,184,.13) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%)}
@@ -57,6 +58,20 @@ details[open] .pl{transform:rotate(45deg)}
 </head>
 <body class="antialiased font-sans selection:bg-cyan-500 selection:text-slate-950">
 
+<!-- Ícones (traço, desenhados no código) -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-landing" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M7 12.5h10"/><rect x="8" y="15" width="8" height="2.5" rx="1.25"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-2.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V16"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.2"/><rect x="14" y="3" width="7" height="5" rx="1.2"/><rect x="14" y="12" width="7" height="9" rx="1.2"/><rect x="3" y="16" width="7" height="5" rx="1.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+</svg>
+
 <header class="sticky top-0 z-50 border-b border-slate-800/80" style="background:rgba(6,11,25,.93)">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
     <a href="#topo" class="flex items-center gap-3" aria-label="RD Digital, início">
@@ -66,12 +81,12 @@ details[open] .pl{transform:rotate(45deg)}
     <nav id="navD" class="hidden items-center gap-7 text-sm font-medium text-slate-200 md:flex" aria-label="Principal"></nav>
     <button type="button" data-wpp="Olá! Vim pelo site da RD Digital e gostaria de saber mais sobre a criação de um site ou sistema para o meu negócio." class="btn b-pri px-4 py-2.5 text-sm" style="min-height:44px">Falar no WhatsApp</button>
   </div>
-  <nav id="navM" class="no-sb flex gap-2 overflow-x-auto px-4 pb-2.5 text-xs font-semibold md:hidden" aria-label="Seções"></nav>
 </header>
+<nav id="navM" class="no-sb relative z-10 flex gap-2 overflow-x-auto px-4 py-2.5 text-xs font-semibold md:hidden" aria-label="Seções"></nav>
 
 <main>
 <!-- HERO -->
-<section id="topo" class="glow overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+<section id="topo" class="glow overflow-hidden pt-10 pb-16 sm:pt-20 sm:pb-24">
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_.85fr]">
     <div class="text-center lg:text-left">
       <span class="rv inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold text-cyan-200"><span class="h-2 w-2 rounded-full bg-cyan-400"></span>Agência de sites e sistemas web • RJ e todo o Brasil</span>
@@ -81,12 +96,7 @@ details[open] .pl{transform:rotate(45deg)}
         <a href="#orcamento" class="btn b-pri px-7 py-4 text-base">Montar meu orçamento →</a>
         <a href="#projetos" class="btn b-gh px-7 py-4 text-base">Ver projetos</a>
       </div>
-      <ul class="rv mt-8 flex flex-wrap justify-center gap-2 text-xs text-slate-200 lg:justify-start">
-        <li class="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5">⚡ Landing pages em até 48h*</li>
-        <li class="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5">📱 100% adaptado ao celular</li>
-        <li class="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5">🔓 Sem mensalidade obrigatória</li>
-        <li class="rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5">🌐 Domínio .com.br no seu nome</li>
-      </ul>
+      <ul id="pontos" class="rv mt-8 flex flex-wrap justify-center gap-2 text-xs text-slate-200 lg:justify-start"></ul>
       <p class="mt-3 text-xs text-slate-300">*Landing pages com todo o material em mãos. Sites maiores e sistemas: prazo combinado no orçamento.</p>
     </div>
 
@@ -102,7 +112,7 @@ details[open] .pl{transform:rotate(45deg)}
         </div>
         <div class="mt-3 space-y-2 text-xs">
           <div class="bub ml-auto max-w-[88%] rounded-2xl rounded-br-sm bg-emerald-600 px-3 py-2 text-white" style="animation-delay:1s">Olá! Quero agendar um horário. Serviço: corte. Data: sexta, à tarde.</div>
-          <div class="bub max-w-[88%] rounded-2xl rounded-bl-sm bg-slate-700 px-3 py-2 text-slate-100" style="animation-delay:2.4s">Oi! Tenho sexta às 15h. Pode ser? 😊</div>
+          <div class="bub max-w-[88%] rounded-2xl rounded-bl-sm bg-slate-700 px-3 py-2 text-slate-100" style="animation-delay:2.4s">Oi! Tenho sexta às 15h. Pode ser?</div>
         </div>
       </div>
       <p class="mt-4 text-center text-xs text-slate-300">O cliente toca, a mensagem já sai pronta.</p>
@@ -179,13 +189,14 @@ details[open] .pl{transform:rotate(45deg)}
 <script>
 const WPP="5521959089869";
 const NAV=[["solucoes","Soluções"],["projetos","Projetos"],["processo","Como funciona"],["orcamento","Orçamento"],["faq","Dúvidas"]];
+const HERO=[["bolt","Landing pages em até 48h*"],["phone","100% adaptado ao celular"],["unlock","Sem mensalidade obrigatória"],["globe","Domínio .com.br no seu nome"]];
 const SOL=[
- {id:"landing",t:"landing",e:"🚀",c:"bg-blue-500/15",n:"Landing pages de alta conversão",d:"Páginas diretas ao ponto para campanhas no Instagram, Google Ads e tráfego local. Foco em transformar visitantes em mensagens no WhatsApp.",b:"Quero esta solução"},
- {id:"site",t:"site",w:1,e:"🏢",c:"bg-cyan-500/15",n:"Sites institucionais e multi-unidades",d:"Ideal para salões, clínicas, escritórios e redes de lojas. Seletor por unidade, horários, rotas no Google Maps, galeria e agendamento direto.",b:"Quero esta solução"},
- {id:"cardapio",t:"cardapio",e:"🍔",c:"bg-emerald-500/15",n:"Catálogos e cardápios digitais",d:"Para restaurantes, hamburguerias, açaiterias e lojas. Seu cliente monta o pedido e envia direto para o seu WhatsApp, sem comissão por pedido.",b:"Quero esta solução"},
- {id:"sistema",t:"sistema",w:1,e:"⚙️",c:"bg-indigo-500/15",n:"Sistemas web e aplicações sob medida",d:"Plataformas, painéis administrativos, áreas de membros e automações integradas para organizar a sua operação.",b:"Solicitar escopo"},
- {id:"google",r:"google",e:"📍",c:"bg-amber-500/15",n:"Presença no Google e domínio oficial",d:"Configuramos seu domínio próprio (.com.br) e ajustamos o link do seu Perfil da Empresa no Google para você aparecer melhor nas buscas.",b:"Saiba mais"},
- {id:"manut",r:"manut",w:1,e:"🛡️",c:"bg-purple-500/15",n:"Manutenção e atualizações (opcional)",d:"O site é seu, sem fidelidade. Se quiser, cuidamos todo mês de fotos, promoções, cardápios e ajustes técnicos para você não ter dor de cabeça.",b:"Ver detalhes"}
+ {id:"landing",t:"landing",i:"landing",n:"Landing pages de alta conversão",d:"Páginas diretas ao ponto para campanhas no Instagram, Google Ads e tráfego local. Foco em transformar visitantes em mensagens no WhatsApp.",b:"Quero esta solução"},
+ {id:"site",t:"site",w:1,i:"site",n:"Sites institucionais e multi-unidades",d:"Ideal para salões, clínicas, escritórios e redes de lojas. Seletor por unidade, horários, rotas no Google Maps, galeria e agendamento direto.",b:"Quero esta solução"},
+ {id:"cardapio",t:"cardapio",i:"menu",n:"Catálogos e cardápios digitais",d:"Para restaurantes, hamburguerias, açaiterias e lojas. Seu cliente monta o pedido e envia direto para o seu WhatsApp, sem comissão por pedido.",b:"Quero esta solução"},
+ {id:"sistema",t:"sistema",w:1,i:"system",n:"Sistemas web e aplicações sob medida",d:"Plataformas, painéis administrativos, áreas de membros e automações integradas para organizar a sua operação.",b:"Solicitar escopo"},
+ {id:"google",r:"google",i:"pin",n:"Presença no Google e domínio oficial",d:"Configuramos seu domínio próprio (.com.br) e ajustamos o link do seu Perfil da Empresa no Google para você aparecer melhor nas buscas.",b:"Saiba mais"},
+ {id:"manut",r:"manut",w:1,i:"shield",n:"Manutenção e atualizações (opcional)",d:"O site é seu, sem fidelidade. Se quiser, cuidamos todo mês de fotos, promoções, cardápios e ajustes técnicos para você não ter dor de cabeça.",b:"Ver detalhes"}
 ];
 /* CONFIRMAR antes de publicar: unidades e status de cada projeto precisam estar atualizados */
 const PROJ=[
@@ -201,19 +212,22 @@ const FAQ=[
  ["Como recebo pedidos e agendamentos?","Direto no seu WhatsApp, com a mensagem já montada pelo cliente. Sem comissão por pedido."],
  ["Quanto custa?","Cada projeto tem um escopo diferente. Monte seu pedido acima e enviamos um orçamento sem compromisso."]
 ];
-const TIPOS=[["landing","🚀","Landing page","Uma página focada em converter"],["site","🏢","Site institucional","Várias seções ou unidades"],["cardapio","🍔","Cardápio digital","Pedidos direto no WhatsApp"],["sistema","⚙️","Sistema web","Painel, área de membros, automações"]];
+const TIPOS=[["landing","landing","Landing page","Uma página focada em converter"],["site","site","Site institucional","Várias seções ou unidades"],["cardapio","menu","Cardápio digital","Pedidos direto no WhatsApp"],["sistema","system","Sistema web","Painel, área de membros, automações"]];
 const RECS=[["dominio","Domínio .com.br"],["whats","Agendamento ou pedido por WhatsApp"],["unid","Várias unidades"],["google","Maps e Perfil do Google"],["painel","Painel administrativo"],["manut","Manutenção mensal"]];
 const PRAZOS=["O quanto antes","Nesta semana","Sem pressa"];
 
 const $=id=>document.getElementById(id);
+const ic=(n,c="h-6 w-6")=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const TILE="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-blue-500/25 to-cyan-400/10 text-cyan-300 ring-1 ring-cyan-400/25";
 const wpp=t=>{const u=`https://wa.me/${WPP}?text=${encodeURIComponent(t)}`,w=open(u,"_blank");w?w.opener=null:location.href=u};
 const tipoN=id=>(TIPOS.find(t=>t[0]===id)||[])[2]||"";
 
 /* ===== Conteúdo ===== */
 $("navD").innerHTML=NAV.map(([id,l])=>`<a href="#${id}" class="transition hover:text-cyan-300">${l}</a>`).join("");
 $("navM").innerHTML=NAV.map(([id,l])=>`<a href="#${id}" class="shrink-0 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-slate-200">${l}</a>`).join("");
-$("sols").innerHTML=SOL.map(s=>`<article class="glass spot rv flex flex-col justify-between rounded-2xl p-6 ${s.w?"lg:col-span-2":""}"><div><div class="mb-4 grid h-12 w-12 place-items-center rounded-xl text-2xl ${s.c}" aria-hidden="true">${s.e}</div><h3 class="font-display text-xl font-bold text-white">${s.n}</h3><p class="mt-2 text-sm leading-relaxed text-slate-300">${s.d}</p></div><button type="button" data-pick="${s.id}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">${s.b} →</button></article>`).join("");
-$("projs").innerHTML=PROJ.map((p,i)=>`<article class="glass spot rv overflow-hidden rounded-2xl"><div class="flex h-48 flex-col justify-between bg-gradient-to-br ${p.g} p-6"><div class="flex flex-wrap items-center justify-between gap-2"><span class="rounded-full px-3 py-1 text-xs font-semibold ${p.tc}">${p.tag}</span><span class="text-xs text-slate-200">● ${p.st}</span></div><div><h3 class="font-display text-2xl font-bold text-white">${p.t}</h3><p class="text-sm ${p.lc}">${p.loc}</p></div></div><div class="p-6"><p class="text-sm leading-relaxed text-slate-200">${p.d}</p><div class="mt-5 flex flex-wrap gap-2">${p.tags.map(t=>`<span class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-slate-200">${t}</span>`).join("")}</div><div class="mt-6 flex items-center justify-between gap-3 border-t border-slate-800 pt-4">${p.href?`<a href="${p.href}" target="_blank" rel="noopener" class="text-sm font-semibold text-cyan-300 hover:underline">${p.hl}</a>`:`<span class="text-xs text-slate-300">${p.hl}</span>`}<button type="button" data-wpp="${p.msg}" class="text-sm font-semibold text-slate-100 hover:text-cyan-300">Quero algo assim</button></div></div></article>`).join("");
+$("pontos").innerHTML=HERO.map(([i,t])=>`<li class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1.5">${ic(i,"h-3.5 w-3.5 text-cyan-300")}${t}</li>`).join("");
+$("sols").innerHTML=SOL.map(s=>`<article class="glass spot rv flex flex-col justify-between rounded-2xl p-6 ${s.w?"lg:col-span-2":""}"><div><div class="mb-4 ${TILE}">${ic(s.i)}</div><h3 class="font-display text-xl font-bold text-white">${s.n}</h3><p class="mt-2 text-sm leading-relaxed text-slate-300">${s.d}</p></div><button type="button" data-pick="${s.id}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">${s.b} →</button></article>`).join("");
+$("projs").innerHTML=PROJ.map(p=>`<article class="glass spot rv overflow-hidden rounded-2xl"><div class="flex h-48 flex-col justify-between bg-gradient-to-br ${p.g} p-6"><div class="flex flex-wrap items-center justify-between gap-2"><span class="rounded-full px-3 py-1 text-xs font-semibold ${p.tc}">${p.tag}</span><span class="text-xs text-slate-200">● ${p.st}</span></div><div><h3 class="font-display text-2xl font-bold text-white">${p.t}</h3><p class="text-sm ${p.lc}">${p.loc}</p></div></div><div class="p-6"><p class="text-sm leading-relaxed text-slate-200">${p.d}</p><div class="mt-5 flex flex-wrap gap-2">${p.tags.map(t=>`<span class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-slate-200">${t}</span>`).join("")}</div><div class="mt-6 flex items-center justify-between gap-3 border-t border-slate-800 pt-4">${p.href?`<a href="${p.href}" target="_blank" rel="noopener" class="text-sm font-semibold text-cyan-300 hover:underline">${p.hl}</a>`:`<span class="text-xs text-slate-300">${p.hl}</span>`}<button type="button" data-wpp="${p.msg}" class="text-sm font-semibold text-slate-100 hover:text-cyan-300">Quero algo assim</button></div></div></article>`).join("");
 $("steps").innerHTML=STEPS.map(s=>`<div class="glass spot rv rounded-2xl p-6"><span class="font-display text-3xl font-bold text-cyan-300">${s[0]}</span><h3 class="mt-3 font-display text-lg font-bold text-white">${s[1]}</h3><p class="mt-2 text-sm text-slate-300">${s[2]}</p></div>`).join("");
 $("faqs").innerHTML=FAQ.map(f=>`<details class="glass rv rounded-2xl px-5 py-4"><summary class="flex items-center justify-between gap-4 font-display text-base font-bold text-white">${f[0]}<span class="pl text-2xl text-cyan-300" aria-hidden="true">+</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-300">${f[1]}</p></details>`).join("");
 $("ano").textContent=new Date().getFullYear();
@@ -223,7 +237,7 @@ let Q={step:0,tipo:"",rec:[],prazo:0,nome:"",neg:"",cid:"",obs:""};
 function renderOrc(){
  const box=$("orc"),bar=`<div class="mb-6 grid grid-cols-3 gap-2" aria-hidden="true">${[0,1,2].map(i=>`<span class="h-1.5 rounded-full ${i<=Q.step?"bg-cyan-400":"bg-slate-700"}"></span>`).join("")}</div><p class="text-xs font-bold text-cyan-300">Passo ${Q.step+1} de 3</p>`;
  if(Q.step===0){
-  box.innerHTML=`${bar}<h3 id="oH" tabindex="-1" class="mb-5 mt-1 font-display text-2xl font-bold text-white">O que você precisa?</h3><div class="grid gap-3 sm:grid-cols-2">${TIPOS.map(t=>`<button type="button" class="chip p-4 text-left" data-tipo="${t[0]}" aria-pressed="${Q.tipo===t[0]}"><span class="text-2xl" aria-hidden="true">${t[1]}</span><span class="mt-1 block font-bold">${t[2]}</span><span class="block text-xs text-slate-300">${t[3]}</span></button>`).join("")}</div><p class="mt-4 text-xs text-slate-300">Ainda não sabe? <button type="button" data-tipo="indef" class="font-semibold text-cyan-300 underline">Escolha depois, na conversa</button></p>`;
+  box.innerHTML=`${bar}<h3 id="oH" tabindex="-1" class="mb-5 mt-1 font-display text-2xl font-bold text-white">O que você precisa?</h3><div class="grid gap-3 sm:grid-cols-2">${TIPOS.map(t=>`<button type="button" class="chip p-4 text-left" data-tipo="${t[0]}" aria-pressed="${Q.tipo===t[0]}"><span class="text-cyan-300">${ic(t[1],"h-7 w-7")}</span><span class="mt-2 block font-bold">${t[2]}</span><span class="block text-xs text-slate-300">${t[3]}</span></button>`).join("")}</div><p class="mt-4 text-xs text-slate-300">Ainda não sabe? <button type="button" data-tipo="indef" class="font-semibold text-cyan-300 underline">Escolha depois, na conversa</button></p>`;
  }else if(Q.step===1){
   box.innerHTML=`${bar}<h3 id="oH" tabindex="-1" class="mb-1 mt-1 font-display text-2xl font-bold text-white">Quer incluir algo mais?</h3><p class="mb-5 text-sm text-slate-300">Marque o que fizer sentido. É opcional.</p><div class="flex flex-wrap gap-2.5">${RECS.map(r=>`<button type="button" class="chip px-4 py-2.5 text-sm font-semibold" data-rec="${r[0]}" aria-pressed="${Q.rec.includes(r[0])}">${r[1]}</button>`).join("")}</div><div class="mt-8 grid grid-cols-2 gap-3"><button type="button" data-back class="btn b-gh text-sm">← Voltar</button><button type="button" data-next class="btn b-pri text-sm">Continuar →</button></div>`;
  }else{
